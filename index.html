@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Tuktuki ❤️ — I'm Sorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #150711;
+      --bg-mid: #280d1e;
+      --rose: #ff5d8f;
+      --rose-soft: #ff9ebb;
+      --blush: #ffd9e6;
+      --gold: #f9d98c;
+      --glass-border: rgba(255, 182, 208, 0.24);
+      --text-main: #fff5f8;
+      --text-muted: #f2c4d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 20% 20%, #3d122d 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; background: #ff477e; top: -80px; left: -60px; }
+    .orb-2 { width: 400px; height: 400px; background: #a4133c; bottom: -100px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 260px; height: 260px; background: #f9c74f; top: 45%; left: 55%; opacity: 0.16; animation-delay: -9s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.12); }
+    }
+
+    #heart-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 93, 143, 0.7));
+      will-change: transform, opacity;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) translateX(var(--drift, 30px)) scale(1.2) rotate(var(--rot, 20deg)); opacity: 0; }
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: burstFly 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.3) rotate(var(--tr)); opacity: 0; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 115px;
+    }
+
+    .chapter-nav {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+    }
+    .chapter-nav.visible {
+      display: flex;
+      animation: fadeSlideDown 0.6s ease;
+    }
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #ff5d8f, #ff85a1);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 93, 143, 0.45);
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(155deg, rgba(255, 225, 238, 0.11), rgba(45, 12, 33, 0.55));
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 30px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(255, 160, 195, 0.14), transparent 60%);
+      pointer-events: none;
+    }
+
+    .script-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      color: var(--blush);
+      text-shadow: 0 0 22px rgba(255, 93, 143, 0.65);
+      line-height: 1.2;
+    }
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.7rem, 4.8vw, 2.5rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .subtitle-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .story-text {
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+    .story-text strong { color: #fff; }
+
+    .scene { display: none; animation: sceneIn 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scene.active { display: block; }
+    @keyframes sceneIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .btn-primary {
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4d88, #ff7aa8);
+      box-shadow: 0 10px 25px rgba(255, 77, 136, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 30px rgba(255, 77, 136, 0.6); }
+    .btn-secondary {
+      border: 1px solid rgba(255, 195, 215, 0.4);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--blush);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
+
+    .heart-seal-btn {
+      width: 112px;
+      height: 112px;
+      margin: 18px auto 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 182, 208, 0.5);
+      background: radial-gradient(circle, rgba(255, 93, 143, 0.35), rgba(255, 93, 143, 0.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      cursor: pointer;
+      box-shadow: 0 0 35px rgba(255, 93, 143, 0.5);
+      animation: pulseHeart 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 93, 143, 0.45); }
+      50% { transform: scale(1.09); box-shadow: 0 0 50px rgba(255, 93, 143, 0.85); }
+    }
+
+    .teddy-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: 270px;
+      margin: 10px auto 18px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 190, 215, 0.18), rgba(20, 6, 16, 0.65));
+      border: 1px solid rgba(255, 200, 220, 0.2);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+    }
+    .stage-floor {
+      position: absolute;
+      bottom: 12px;
+      width: 80%;
+      height: 22px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.45), transparent 70%);
+      pointer-events: none;
+    }
+    .teddy-pair {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .teddy-wrap {
+      width: 155px;
+      height: 190px;
+      position: relative;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .teddy-tag {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 93, 143, 0.28);
+      border: 1px solid rgba(255, 195, 215, 0.4);
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Chapter 1: Wiping tears */
+    .teardrop { fill: #90e0ef; opacity: 0.95; animation: tearFall 1.6s ease-in infinite; }
+    .teardrop.delay { animation-delay: 0.8s; }
+    @keyframes tearFall {
+      0% { transform: translateY(0); opacity: 0.95; }
+      80% { transform: translateY(18px); opacity: 0.8; }
+      100% { transform: translateY(24px); opacity: 0; }
+    }
+    .wiping-scene.wiped .teardrop { opacity: 0 !important; animation: none; transition: opacity 0.4s ease; }
+    .wiping-scene .sad-mouth { display: block; }
+    .wiping-scene .happy-mouth { display: none; }
+    .wiping-scene.wiped .sad-mouth { display: none; }
+    .wiping-scene.wiped .happy-mouth { display: block; }
+    .brown-wiper { transform: translateX(35px); }
+    .wiping-scene.wiping .brown-wiper { transform: translateX(-22px); }
+    .wiping-scene.wiped .brown-wiper { transform: translateX(-10px); }
+    .wipe-arm { transform-origin: 42px 115px; transition: transform 0.6s ease; }
+    .wiping-scene.wiping .wipe-arm { animation: wipeMotion 0.7s ease-in-out 3; }
+    @keyframes wipeMotion {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      50% { transform: rotate(-28deg) translate(-16px, -20px); }
+    }
+
+    .love-pop {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      font-size: 1.8rem;
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .wiping-scene.wiped .love-pop,
+    .hug-scene.hugging .love-pop {
+      transform: translateX(-50%) scale(1.15) translateY(-6px);
+      opacity: 1;
+    }
+
+    /* Chapter 2: Hug */
+    .hug-scene .teddy-white { transform: translateX(-16px); }
+    .hug-scene .teddy-brown { transform: translateX(16px); }
+    .hug-scene.hugging .teddy-white { transform: translateX(24px) rotate(6deg) scale(1.04); }
+    .hug-scene.hugging .teddy-brown { transform: translateX(-24px) rotate(-6deg) scale(1.04); }
+
+    /* Chapter 3: College Fest Dance */
+    .fest-stage {
+      background: radial-gradient(circle at 50% 10%, rgba(249, 217, 140, 0.22), rgba(40, 10, 32, 0.88));
+    }
+    .fairy-lights {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 44px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      padding: 0 10px;
+    }
+    .bulb {
+      width: 10px; height: 14px; border-radius: 50%; margin-top: 8px;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold), 0 0 24px #ff85a1;
+      animation: twinkle 1.4s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(even) {
+      background: #ff85a1;
+      box-shadow: 0 0 14px #ff85a1, 0 0 24px var(--gold);
+      animation-delay: 0.7s;
+      margin-top: 16px;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.55; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+    .spotlight {
+      position: absolute;
+      top: -20px; width: 160px; height: 280px;
+      background: linear-gradient(to bottom, rgba(255, 224, 150, 0.24), transparent 85%);
+      clip-path: polygon(35% 0%, 65% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      animation: swayLight 4s ease-in-out infinite alternate;
+    }
+    .spotlight.left { left: 10%; transform-origin: top center; }
+    .spotlight.right { right: 10%; transform-origin: top center; animation-delay: -2s; }
+    @keyframes swayLight {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(10deg); }
+    }
+    .dancing-pair .teddy-white { animation: danceWhite 1.3s ease-in-out infinite; }
+    .dancing-pair .teddy-brown { animation: danceBrown 1.3s ease-in-out infinite; }
+    .dancing-pair.twirl .teddy-white,
+    .dancing-pair.twirl .teddy-brown { animation: spinTwirl 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2; }
+    @keyframes danceWhite {
+      0%, 100% { transform: translate(12px, 0) rotate(-4deg); }
+      25% { transform: translate(18px, -14px) rotate(5deg); }
+      50% { transform: translate(10px, 0) rotate(6deg); }
+      75% { transform: translate(16px, -12px) rotate(-5deg); }
+    }
+    @keyframes danceBrown {
+      0%, 100% { transform: translate(-12px, 0) rotate(4deg); }
+      25% { transform: translate(-18px, -14px) rotate(-5deg); }
+      50% { transform: translate(-10px, 0) rotate(-6deg); }
+      75% { transform: translate(-16px, -12px) rotate(5deg); }
+    }
+    @keyframes spinTwirl {
+      0% { transform: scale(1) rotateY(0deg); }
+      50% { transform: scale(1.08) translateY(-18px) rotateY(180deg); }
+      100% { transform: scale(1) rotateY(360deg); }
+    }
+    .music-notes {
+      position: absolute; top: 46px; width: 100%;
+      display: flex; justify-content: space-between; padding: 0 38px;
+      font-size: 1.3rem; pointer-events: none; opacity: 0.9;
+    }
+    .music-notes span { animation: noteBounce 1.8s ease-in-out infinite; }
+    .music-notes span:nth-child(2) { animation-delay: 0.6s; }
+    .music-notes span:nth-child(3) { animation-delay: 1.2s; }
+    @keyframes noteBounce {
+      0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.6; }
+      50% { transform: translateY(-14px) rotate(8deg); opacity: 1; }
+    }
+
+    /* Finale */
+    .love-letter-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 185, 210, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      margin: 12px auto 18px;
+      max-width: 520px;
+    }
+    .big-love-you {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 6.5vw, 3.1rem);
+      background: linear-gradient(90deg, #ffd6e5, #ff75a0, #f9d98c, #ffd6e5);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3.5s linear infinite;
+      margin: 6px 0 8px;
+    }
+    @keyframes shimmerText { to { background-position: 200% center; } }
+    .forgive-reply { margin-top: 14px; font-weight: 700; color: var(--gold); min-height: 26px; font-size: 1rem; }
+
+    /* Music Dock + Mini YouTube Video */
+    .music-wrapper {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: calc(100% - 24px);
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .yt-drawer {
+      width: 240px;
+      height: 135px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 175, 205, 0.35);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      background: #140710;
+      transition: all 0.35s ease;
+    }
+    .yt-drawer.hidden-video {
+      width: 210px;
+      height: 0;
+      border: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .music-dock {
+      width: 100%;
+      background: rgba(26, 8, 20, 0.9);
+      border: 1px solid rgba(255, 175, 205, 0.32);
+      border-radius: 999px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    }
+    .vinyl {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle, #ff85a1 0%, #ff4d88 28%, #1c0b15 32%, #3a1428 100%);
+      border: 1px solid rgba(255, 210, 225, 0.5);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.9rem;
+    }
+    .vinyl.spinning { animation: spinVinyl 4s linear infinite; }
+    @keyframes spinVinyl { to { transform: rotate(360deg); } }
+
+    .track-meta { flex: 1; min-width: 0; text-align: left; }
+    .track-title {
+      font-size: 0.8rem; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .track-sub {
+      font-size: 0.69rem; color: var(--gold);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .music-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .icon-btn {
+      border: none;
+      background: rgba(255, 93, 143, 0.25);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .icon-btn:hover { background: rgba(255, 93, 143, 0.58); }
+
+    @media (max-width: 480px) {
+      .glass-card { padding: 24px 16px; border-radius: 24px; }
+      .teddy-stage { height: 245px; }
+      .teddy-wrap { width: 132px; height: 165px; }
+      .icon-btn { padding: 6px 8px; font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div id="heart-bg-layer"></div>
+
+  <main class="app-shell">
+    <nav class="chapter-nav" id="chapter-nav">
+      <button class="nav-pill active" onclick="goScene(1)">1. Wipe Tears 🥺</button>
+      <button class="nav-pill" onclick="goScene(2)">2. Sorry ❤️</button>
+      <button class="nav-pill" onclick="goScene(3)">3. Fest Dance 💃</button>
+      <button class="nav-pill" onclick="goScene(4)">4. Love You 💍</button>
+    </nav>
+
+    <section class="glass-card">
+      <!-- SCENE 0: INTRO COVER -->
+      <div class="scene active" id="scene-0">
+        <span class="subtitle-tag">A Little Apology From My Heart ✨</span>
+        <h1 class="script-name">Dear Tuktuki ❤️</h1>
+        <p class="story-text" style="margin-top: 12px;">
+          I made this little world just for you, <strong>My Tuktuki ❤️</strong>.<br />
+          Turn up your volume &amp; tap the heart to play <em>"Ishq Wala Love"</em> and open my apology.
+        </p>
+
+        <button class="heart-seal-btn" onclick="startJourney(event)" aria-label="Open My Heart">❤️</button>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="startJourney(event)">Open My Heart ❤️</button>
+        </div>
+      </div>
+
+      <!-- SCENE 1: YOU CRYING, ME WIPING YOUR EYES -->
+      <div class="scene" id="scene-1">
+        <span class="subtitle-tag">Chapter 1 • No More Tears</span>
+        <h2 class="serif-title">Let Me Wipe Your Eyes, My Tuktuki 🥺</h2>
+
+        <div class="teddy-stage wiping-scene" id="wiping-stage">
+          <div class="stage-floor"></div>
+          <div class="love-pop">❤️</div>
+          <div class="teddy-pair">
+            <!-- YOU (MY TUKTUKI) -->
+            <div class="teddy-wrap teddy-white">
+              <div class="teddy-tag">You ❤️</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <defs>
+                  <radialGradient id="whiteFur" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#f3e5ec"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="44" cy="42" r="20" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="44" cy="42" r="11" fill="#ffb8d0"/>
+                <circle cx="116" cy="42" r="20" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="116" cy="42" r="11" fill="#ffb8d0"/>
+                <path d="M108 22 C98 14, 96 28, 108 26 C118 32, 122 18, 108 22 Z" fill="#ff5d8f"/>
+                <circle cx="109" cy="24" r="4" fill="#ff9ebb"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#ffe6ef"/>
+                <path d="M80 148 C80 148, 70 140, 70 134 C70 130, 75 128, 80 133 C85 128, 90 130, 90 134 C90 140, 80 148, 80 148 Z" fill="#ff5d8f"/>
+                <ellipse cx="56" cy="174" rx="15" ry="11" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="56" cy="174" rx="8" ry="6" fill="#ffb8d0"/>
+                <ellipse cx="104" cy="174" rx="15" ry="11" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="104" cy="174" rx="8" ry="6" fill="#ffb8d0"/>
+                <ellipse cx="42" cy="132" rx="12" ry="20" transform="rotate(20 42 132)" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="118" cy="132" rx="12" ry="20" transform="rotate(-20 118 132)" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="url(#whiteFur)" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="50" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.7"/>
+                <ellipse cx="110" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.7"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#fff5f9"/>
+                <ellipse cx="80" cy="83" rx="5.5" ry="4" fill="#ff5d8f"/>
+                <path class="sad-mouth" d="M74 95 Q80 90 86 95" fill="none" stroke="#80475e" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="happy-mouth" d="M73 91 Q80 98 87 91" fill="none" stroke="#80475e" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="62" cy="72" r="5.5" fill="#3a1c28"/>
+                <circle cx="60" cy="70" r="2" fill="#fff"/>
+                <circle cx="98" cy="72" r="5.5" fill="#3a1c28"/>
+                <circle cx="96" cy="70" r="2" fill="#fff"/>
+                <path class="teardrop" d="M60 79 C56 85, 57 90, 60 90 C63 90, 64 85, 60 79 Z"/>
+                <path class="teardrop delay" d="M100 79 C96 85, 97 90, 100 90 C103 90, 104 85, 100 79 Z"/>
+              </svg>
+            </div>
+
+            <!-- ME (GOBLU) WIPING YOUR EYES -->
+            <div class="teddy-wrap teddy-brown brown-wiper">
+              <div class="teddy-tag">Me 🥺</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <defs>
+                  <radialGradient id="brownFur" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#c68b63"/>
+                    <stop offset="100%" stop-color="#8b5535"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="44" cy="42" r="20" fill="url(#brownFur)"/>
+                <circle cx="44" cy="42" r="11" fill="#e6b89c"/>
+                <circle cx="116" cy="42" r="20" fill="url(#brownFur)"/>
+                <circle cx="116" cy="42" r="11" fill="#e6b89c"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="url(#brownFur)"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#e6b89c"/>
+                <ellipse cx="56" cy="174" rx="15" ry="11" fill="url(#brownFur)"/>
+                <ellipse cx="56" cy="174" rx="8" ry="6" fill="#e6b89c"/>
+                <ellipse cx="104" cy="174" rx="15" ry="11" fill="url(#brownFur)"/>
+                <ellipse cx="104" cy="174" rx="8" ry="6" fill="#e6b89c"/>
+                <ellipse cx="118" cy="132" rx="12" ry="20" transform="rotate(-20 118 132)" fill="url(#brownFur)"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="url(#brownFur)"/>
+                <ellipse cx="50" cy="84" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.55"/>
+                <ellipse cx="110" cy="84" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.55"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#f3d5c0"/>
+                <ellipse cx="80" cy="82" rx="6" ry="4.5" fill="#3d1e12"/>
+                <path d="M74 91 Q80 96 86 91" fill="none" stroke="#3d1e12" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="62" cy="72" r="5.5" fill="#26120a"/>
+                <circle cx="60" cy="70" r="2" fill="#fff"/>
+                <circle cx="98" cy="72" r="5.5" fill="#26120a"/>
+                <circle cx="96" cy="70" r="2" fill="#fff"/>
+                <g class="wipe-arm">
+                  <ellipse cx="40" cy="120" rx="12" ry="21" transform="rotate(35 40 120)" fill="url(#brownFur)"/>
+                  <path d="M18 98 Q26 88 38 96 Q34 110 20 108 Z" fill="#ffd1e3" stroke="#ff85a1" stroke-width="1.5"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p class="story-text" id="wipe-caption">
+          Look, <strong>you</strong> are sad, <strong>My Tuktuki ❤️</strong>...<br />
+          Let <strong>me</strong> gently come over and wipe every single tear from your eyes.
+        </p>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="wipe-btn" onclick="wipeHerTears()">Wipe Your Tears 🧻❤️</button>
+          <button class="btn-secondary" onclick="goScene(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- SCENE 2: SAY SORRY & HUG -->
+      <div class="scene" id="scene-2">
+        <span class="subtitle-tag">Chapter 2 • From My Silly Heart</span>
+        <h2 class="serif-title">I'm Really, Truly Sorry ❤️</h2>
+
+        <div class="teddy-stage hug-scene" id="hug-stage">
+          <div class="stage-floor"></div>
+          <div class="love-pop">🤗❤️❤️</div>
+          <div class="teddy-pair">
+            <div class="teddy-wrap teddy-white">
+              <div class="teddy-tag">You ❤️</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <circle cx="44" cy="42" r="20" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="44" cy="42" r="11" fill="#ffb8d0"/>
+                <circle cx="116" cy="42" r="20" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="116" cy="42" r="11" fill="#ffb8d0"/>
+                <path d="M108 22 C98 14, 96 28, 108 26 C118 32, 122 18, 108 22 Z" fill="#ff5d8f"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#ffe6ef"/>
+                <ellipse cx="56" cy="174" rx="15" ry="11" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="104" cy="174" rx="15" ry="11" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="42" cy="132" rx="12" ry="20" transform="rotate(20 42 132)" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="118" cy="132" rx="12" ry="20" transform="rotate(-35 118 132)" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="50" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.7"/>
+                <ellipse cx="110" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.7"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#fff"/>
+                <ellipse cx="80" cy="83" rx="5.5" ry="4" fill="#ff5d8f"/>
+                <path d="M74 92 Q80 97 86 92" fill="none" stroke="#80475e" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="62" cy="72" r="5.5" fill="#3a1c28"/>
+                <circle cx="60" cy="70" r="2" fill="#fff"/>
+                <circle cx="98" cy="72" r="5.5" fill="#3a1c28"/>
+                <circle cx="96" cy="70" r="2" fill="#fff"/>
+              </svg>
+            </div>
+
+            <div class="teddy-wrap teddy-brown">
+              <div class="teddy-tag">Me 🥺</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <circle cx="44" cy="42" r="20" fill="#b87a56"/>
+                <circle cx="44" cy="42" r="11" fill="#e6b89c"/>
+                <circle cx="116" cy="42" r="20" fill="#b87a56"/>
+                <circle cx="116" cy="42" r="11" fill="#e6b89c"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="#b87a56"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#e6b89c"/>
+                <ellipse cx="56" cy="174" rx="15" ry="11" fill="#b87a56"/>
+                <ellipse cx="104" cy="174" rx="15" ry="11" fill="#b87a56"/>
+                <ellipse cx="42" cy="132" rx="12" ry="20" transform="rotate(35 42 132)" fill="#b87a56"/>
+                <ellipse cx="118" cy="132" rx="12" ry="20" transform="rotate(-20 118 132)" fill="#b87a56"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="#b87a56"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#f3d5c0"/>
+                <ellipse cx="80" cy="82" rx="6" ry="4.5" fill="#3d1e12"/>
+                <path d="M74 93 Q80 89 86 93" fill="none" stroke="#3d1e12" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="62" cy="72" r="6" fill="#26120a"/>
+                <circle cx="60" cy="69.5" r="2.4" fill="#fff"/>
+                <circle cx="98" cy="72" r="6" fill="#26120a"/>
+                <circle cx="96" cy="69.5" r="2.4" fill="#fff"/>
+                <path d="M80 162 C80 162, 48 140, 48 122 C48 110, 62 104, 80 118 C98 104, 112 110, 112 122 C112 140, 80 162, 80 162 Z" fill="#ff4d88" stroke="#ffd1e3" stroke-width="2"/>
+                <text x="80" y="136" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Quicksand, sans-serif">SORRY ❤️</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p class="story-text">
+          <strong>My Tuktuki ❤️</strong>, I never want to be the reason your pretty eyes get sad.
+          I'm genuinely sorry for hurting you and for missing our dance at the college fest.
+          Can <strong>I</strong> give <strong>you</strong> the warmest hug?
+        </p>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="triggerHug()">Give Me a Tight Hug 🤗❤️</button>
+          <button class="btn-secondary" onclick="goScene(3)">Now Dance With Me 💃 →</button>
+        </div>
+      </div>
+
+      <!-- SCENE 3: DANCE TOGETHER FOR COLLEGE FEST -->
+      <div class="scene" id="scene-3">
+        <span class="subtitle-tag">Chapter 3 • Our College Fest Stage ✨</span>
+        <h2 class="serif-title">Let's Dance Together, My Tuktuki 🕺💃</h2>
+
+        <div class="teddy-stage fest-stage">
+          <div class="fairy-lights">
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+          </div>
+          <div class="spotlight left"></div>
+          <div class="spotlight right"></div>
+          <div class="music-notes"><span>🎵</span><span>❤️</span><span>🎶</span></div>
+          <div class="stage-floor"></div>
+
+          <div class="teddy-pair dancing-pair" id="dancing-pair">
+            <div class="teddy-wrap teddy-white">
+              <div class="teddy-tag">You ❤️</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <path d="M62 34 L68 20 L80 28 L92 20 L98 34 Z" fill="#f9d98c" stroke="#ff85a1" stroke-width="1.5"/>
+                <circle cx="44" cy="42" r="20" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="44" cy="42" r="11" fill="#ffb8d0"/>
+                <circle cx="116" cy="42" r="20" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="116" cy="42" r="11" fill="#ffb8d0"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#ffe6ef"/>
+                <ellipse cx="56" cy="174" rx="15" ry="11" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="104" cy="174" rx="15" ry="11" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="40" cy="118" rx="12" ry="20" transform="rotate(52 40 118)" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="122" cy="118" rx="12" ry="20" transform="rotate(-52 122 118)" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="50" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.75"/>
+                <ellipse cx="110" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.75"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#fff"/>
+                <ellipse cx="80" cy="83" rx="5.5" ry="4" fill="#ff5d8f"/>
+                <path d="M72 91 Q80 99 88 91" fill="none" stroke="#80475e" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M56 72 Q62 65 68 72" fill="none" stroke="#3a1c28" stroke-width="3" stroke-linecap="round"/>
+                <path d="M92 72 Q98 65 104 72" fill="none" stroke="#3a1c28" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="teddy-wrap teddy-brown">
+              <div class="teddy-tag">Me ❤️</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <circle cx="44" cy="42" r="20" fill="#b87a56"/>
+                <circle cx="44" cy="42" r="11" fill="#e6b89c"/>
+                <circle cx="116" cy="42" r="20" fill="#b87a56"/>
+                <circle cx="116" cy="42" r="11" fill="#e6b89c"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="#b87a56"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#e6b89c"/>
+                <path d="M80 118 L66 111 L66 125 Z M80 118 L94 111 L94 125 Z" fill="#ff4d88"/>
+                <circle cx="80" cy="118" r="3.5" fill="#f9d98c"/>
+                <ellipse cx="56" cy="174" rx="15" ry="11" fill="#b87a56"/>
+                <ellipse cx="104" cy="174" rx="15" ry="11" fill="#b87a56"/>
+                <ellipse cx="40" cy="118" rx="12" ry="20" transform="rotate(52 40 118)" fill="#b87a56"/>
+                <ellipse cx="122" cy="118" rx="12" ry="20" transform="rotate(-52 122 118)" fill="#b87a56"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="#b87a56"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#f3d5c0"/>
+                <ellipse cx="80" cy="82" rx="6" ry="4.5" fill="#3d1e12"/>
+                <path d="M72 91 Q80 99 88 91" fill="none" stroke="#3d1e12" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M56 72 Q62 65 68 72" fill="none" stroke="#26120a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M92 72 Q98 65 104 72" fill="none" stroke="#26120a" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p class="story-text">
+          Since I didn't dance with you at the <strong>college fest</strong>, I built this fairy-lit stage just for <strong>you</strong> &amp; <strong>me</strong>!
+          Let's dance together to <em>"Ishq Wala Love"</em> — next time, every dance is ours. ❤️
+        </p>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="twirlDance()">Spin Together! 💃✨</button>
+          <button class="btn-secondary" onclick="goScene(4)">My Promise ❤️ →</button>
+        </div>
+      </div>
+
+      <!-- SCENE 4: LOVE YOU FINALE -->
+      <div class="scene" id="scene-4">
+        <span class="subtitle-tag">Chapter 4 • Forever Yours</span>
+        <div class="big-love-you">I Love You, My Tuktuki ❤️</div>
+
+        <div class="teddy-stage" style="height: 215px;">
+          <div class="stage-floor"></div>
+          <div class="teddy-pair" style="height: 190px;">
+            <div class="teddy-wrap teddy-white" style="width: 125px; height: 155px; transform: translateX(14px);">
+              <div class="teddy-tag">You ❤️</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <circle cx="44" cy="42" r="20" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="44" cy="42" r="11" fill="#ffb8d0"/>
+                <circle cx="116" cy="42" r="20" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <circle cx="116" cy="42" r="11" fill="#ffb8d0"/>
+                <path d="M108 22 C98 14, 96 28, 108 26 C118 32, 122 18, 108 22 Z" fill="#ff5d8f"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#ffe6ef"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="#fff8fb" stroke="#ebd4df" stroke-width="2"/>
+                <ellipse cx="50" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.75"/>
+                <ellipse cx="110" cy="84" rx="9" ry="5" fill="#ff9ebb" opacity="0.75"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#fff"/>
+                <ellipse cx="80" cy="83" rx="5.5" ry="4" fill="#ff5d8f"/>
+                <path d="M73 91 Q80 98 87 91" fill="none" stroke="#80475e" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="62" cy="72" r="5.5" fill="#3a1c28"/>
+                <circle cx="98" cy="72" r="5.5" fill="#3a1c28"/>
+              </svg>
+            </div>
+            <div style="font-size: 2.3rem; align-self: center; z-index: 4; animation: pulseHeart 1.4s infinite;">❤️</div>
+            <div class="teddy-wrap teddy-brown" style="width: 125px; height: 155px; transform: translateX(-14px);">
+              <div class="teddy-tag">Me ❤️</div>
+              <svg viewBox="0 0 160 190" width="100%" height="100%">
+                <circle cx="44" cy="42" r="20" fill="#b87a56"/>
+                <circle cx="44" cy="42" r="11" fill="#e6b89c"/>
+                <circle cx="116" cy="42" r="20" fill="#b87a56"/>
+                <circle cx="116" cy="42" r="11" fill="#e6b89c"/>
+                <ellipse cx="80" cy="140" rx="40" ry="42" fill="#b87a56"/>
+                <ellipse cx="80" cy="142" rx="22" ry="26" fill="#e6b89c"/>
+                <ellipse cx="80" cy="76" rx="46" ry="40" fill="#b87a56"/>
+                <ellipse cx="80" cy="87" rx="16" ry="12" fill="#f3d5c0"/>
+                <ellipse cx="80" cy="82" rx="6" ry="4.5" fill="#3d1e12"/>
+                <path d="M73 91 Q80 98 87 91" fill="none" stroke="#3d1e12" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="62" cy="72" r="5.5" fill="#26120a"/>
+                <circle cx="98" cy="72" r="5.5" fill="#26120a"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="love-letter-box">
+          <p class="story-text" style="margin-bottom: 0;">
+            <strong>My Tuktuki ❤️,</strong><br />
+            You are my favorite smile, my sweetest comfort, and my <em>"Ishq Wala Love"</em>.
+            I promise to hold your hand tighter, wipe every tear before it falls, and never miss a dance with you again.
+            I love you more than words can ever say!
+          </p>
+        </div>
+
+        <p style="font-size: 0.95rem; color: var(--blush); margin-bottom: 8px; font-weight: 600;">
+          So... do you forgive me, My Tuktuki? 🥺❤️
+        </p>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="forgiveYes()">Forgive You, Goblu ❤️ </button>
+          <button class="btn-secondary" onclick="forgiveTease()">Still A Little Angry 😤</button>
+        </div>
+        <div class="forgive-reply" id="forgive-reply"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Bar + Mini YouTube Video -->
+  <div class="music-wrapper">
+    <div class="yt-drawer hidden-video" id="yt-drawer">
+      <div id="yt-player"></div>
+    </div>
+
+    <div class="music-dock">
+      <div class="vinyl" id="vinyl-icon">🎵</div>
+      <div class="track-meta">
+        <div class="track-title">Ishq Wala Love (Main Part) ❤️</div>
+        <div class="track-sub" id="music-status">Surkh wala, sauz wala, Faiz wala love...</div>
+      </div>
+      <div class="music-controls">
+        <button class="icon-btn" id="music-toggle-btn" onclick="toggleMusic()">▶ Play</button>
+        <button class="icon-btn" onclick="jumpMainPart()" title="Jump to Main Part">🔁 Chorus</button>
+        <button class="icon-btn" onclick="toggleVideoDrawer()" title="Show/Hide Video">🎬</button>
+        <a class="icon-btn" href="https://youtu.be/23PMyV2ZdEQ?si=1jCWH9XaOl_SKoAY&t=22s" target="_blank" rel="noopener">YT ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const heartLayer = document.getElementById('heart-bg-layer');
+
+    function spawnBgHeart(intense = false) {
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = Math.random() > 0.18 ? '❤️' : '💖';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (intense ? 18 + Math.random() * 20 : 12 + Math.random() * 16) + 'px';
+      el.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
+      el.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
+      const dur = intense ? (3.5 + Math.random() * 2.5) : (6 + Math.random() * 5);
+      el.style.animationDuration = dur + 's';
+      heartLayer.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000);
+    }
+
+    setInterval(() => spawnBgHeart(false), 450);
+
+    function burstHeartsAt(x, y, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = i % 3 === 0 ? '💖' : '❤️';
+        h.style.left = x + 'px';
+        h.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+        const dist = 45 + Math.random() * 75;
+        h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        h.style.setProperty('--ty', Math.sin(angle) * dist - 20 + 'px');
+        h.style.setProperty('--tr', (Math.random() * 60 - 30) + 'deg');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+      }
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.music-wrapper')) return;
+      burstHeartsAt(e.clientX, e.clientY, 8);
+    });
+
+    const nav = document.getElementById('chapter-nav');
+    const pills = document.querySelectorAll('.nav-pill');
+
+    function startJourney(e) {
+      if (e) burstHeartsAt(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+      if (!isPlaying) toggleMusic();
+      goScene(1);
+    }
+
+    function goScene(num) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.getElementById('scene-' + num).classList.add('active');
+      if (num > 0) {
+        nav.classList.add('visible');
+        pills.forEach((p, idx) => p.classList.toggle('active', idx === num - 1));
+      }
+    }
+
+    function wipeHerTears() {
+      const stage = document.getElementById('wiping-stage');
+      const caption = document.getElementById('wipe-caption');
+      const btn = document.getElementById('wipe-btn');
+      stage.classList.remove('wiped');
+      stage.classList.add('wiping');
+      btn.textContent = 'Wiping gently... 🥺';
+
+      setTimeout(() => {
+        stage.classList.remove('wiping');
+        stage.classList.add('wiped');
+        btn.textContent = 'All Better Now ❤️';
+        caption.innerHTML = 'See? No more tears, <strong>My Tuktuki ❤️</strong>. Your smile is my favorite thing in the world!';
+        for (let i = 0; i < 8; i++) setTimeout(() => spawnBgHeart(true), i * 90);
+      }, 1900);
+    }
+
+    function triggerHug() {
+      document.getElementById('hug-stage').classList.add('hugging');
+      for (let i = 0; i < 12; i++) setTimeout(() => spawnBgHeart(true), i * 80);
+    }
+
+    function twirlDance() {
+      const pair = document.getElementById('dancing-pair');
+      pair.classList.remove('twirl');
+      void pair.offsetWidth;
+      pair.classList.add('twirl');
+      for (let i = 0; i < 14; i++) setTimeout(() => spawnBgHeart(true), i * 70);
+      setTimeout(() => pair.classList.remove('twirl'), 1900);
+    }
+
+    let teaseCount = 0;
+    const teaseMessages = [
+      "Aww please, My Tuktuki? Look at my puppy eyes 🥺❤️",
+      "I promise unlimited hugs & your favorite treats! 🍫❤️",
+      "Okay, extra tight hug + I'll dance anywhere you say! 💃❤️"
+    ];
+
+    function forgiveYes() {
+      document.getElementById('forgive-reply').textContent = "Yay!! Thank you, My Tuktuki ❤️ Forever & always yours, your Goblu! 💖";
+      for (let i = 0; i < 30; i++) setTimeout(() => spawnBgHeart(true), i * 75);
+    }
+
+    function forgiveTease() {
+      document.getElementById('forgive-reply').textContent = teaseMessages[teaseCount % teaseMessages.length];
+      teaseCount++;
+    }
+
+    /* Music Player: YouTube Video ID 23PMyV2ZdEQ (Main Part @ 22s) + Exact Melody Fallback */
+    const YT_VIDEO_ID = '23PMyV2ZdEQ';
+    const MAIN_PART_START_SEC = 22;
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytFailed = location.protocol === 'file:';
+    let pendingPlay = false;
+    let isPlaying = false;
+    let audioCtx = null;
+    let fallbackTimer = null;
+    let lyricTimer = null;
+
+    const vinyl = document.getElementById('vinyl-icon');
+    const toggleBtn = document.getElementById('music-toggle-btn');
+    const statusText = document.getElementById('music-status');
+    const ytDrawer = document.getElementById('yt-drawer');
+
+    const mainLyrics = [
+      "Surkh wala, sauz wala, Faiz wala love ❤️",
+      "Hota hai jo love se zyada waise wala love ✨",
+      "Ishq Wala Love... ❤️",
+      "Hua jo dard bhi toh humko aaj kuch zyada hua 🥺",
+      "Ye kya hua hai kya khabar yehi pata hai zyada hua ❤️",
+      "Agar ye usko bhi hua hai phir bhi mujhko zyada hua 💖"
+    ];
+    let lyricIdx = 0;
+
+    function startLyricTicker() {
+      stopLyricTicker();
+      statusText.textContent = mainLyrics[lyricIdx % mainLyrics.length];
+      lyricTimer = setInterval(() => {
+        lyricIdx++;
+        statusText.textContent = mainLyrics[lyricIdx % mainLyrics.length];
+      }, 3600);
+    }
+    function stopLyricTicker() {
+      if (lyricTimer) { clearInterval(lyricTimer); lyricTimer = null; }
+    }
+
+    function onYouTubeIframeAPIReady() {
+      if (ytFailed) return;
+      try {
+        ytPlayer = new YT.Player('yt-player', {
+          height: '135',
+          width: '240',
+          videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 1,
+            start: MAIN_PART_START_SEC,
+            rel: 0,
+            playsinline: 1
+          },
+          events: {
+            onReady: () => {
+              ytReady = true;
+              if (pendingPlay && isPlaying) {
+                pendingPlay = false;
+                stopIshqWalaMelody();
+                ytPlayer.seekTo(MAIN_PART_START_SEC, true);
+                ytPlayer.playVideo();
+              }
+            },
+            onError: () => {
+              ytFailed = true;
+              ytDrawer.classList.add('hidden-video');
+              if (isPlaying) startIshqWalaMelody();
+            }
+          }
+        });
+      } catch (e) {
+        ytFailed = true;
+      }
+    }
+
+    const F4 = 349.23, G4 = 392.00, Gs4 = 415.30, As4 = 466.16,
+          C5 = 523.25, D5 = 587.33, Ds5 = 622.25, Ds4 = 311.13;
+
+    const ishqWalaChorus = [
+      [Ds5, 340], [D5, 340], [C5, 340], [As4, 650],
+      [D5, 340], [C5, 340], [As4, 340], [Gs4, 650],
+      [C5, 340], [As4, 340], [Gs4, 340], [G4, 340], [F4, 780],
+      [Ds5, 340], [D5, 340], [C5, 340], [As4, 650],
+      [D5, 340], [C5, 340], [As4, 340], [Gs4, 650],
+      [C5, 340], [As4, 340], [Gs4, 340], [G4, 340], [F4, 780],
+      [F4, 280], [Ds4, 280], [F4, 280], [Ds4, 280], [F4, 280], [Ds4, 280], [G4, 850],
+      [As4, 320], [As4, 320], [F4, 250], [F4, 250], [F4, 250], [F4, 250], [F4, 250], [Ds4, 300], [Ds4, 480],
+      [As4, 320], [F4, 250], [F4, 250], [F4, 250], [F4, 250], [F4, 250], [Ds4, 300], [F4, 700],
+      [F4, 280], [Ds4, 280], [F4, 280], [Ds4, 280], [F4, 280], [Ds4, 280], [G4, 950]
+    ];
+    let stepIdx = 0;
+
+    function playRomanticBell(freq, durMs) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.13, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.45, durMs / 1000 + 0.35));
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + Math.max(0.5, durMs / 1000 + 0.4));
+    }
+
+    function scheduleNextNote() {
+      if (!isPlaying) return;
+      const [freq, dur] = ishqWalaChorus[stepIdx % ishqWalaChorus.length];
+      playRomanticBell(freq, dur);
+      stepIdx++;
+      fallbackTimer = setTimeout(scheduleNextNote, dur);
+    }
+
+    function startIshqWalaMelody() {
+      if (fallbackTimer) return;
+      stepIdx = 0;
+      scheduleNextNote();
+    }
+
+    function stopIshqWalaMelody() {
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        isPlaying = true;
+        vinyl.classList.add('spinning');
+        toggleBtn.textContent = '⏸ Pause';
+        startLyricTicker();
+
+        if (!ytFailed && ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          ytPlayer.seekTo(MAIN_PART_START_SEC, true);
+          ytPlayer.playVideo();
+        } else if (!ytFailed) {
+          pendingPlay = true;
+          startIshqWalaMelody();
+        } else {
+          startIshqWalaMelody();
+        }
+      } else {
+        isPlaying = false;
+        pendingPlay = false;
+        vinyl.classList.remove('spinning');
+        toggleBtn.textContent = '▶ Play';
+        stopLyricTicker();
+        statusText.textContent = 'Paused • Tap ▶ Play for Ishq Wala Love';
+        stopIshqWalaMelody();
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      }
+    }
+
+    function jumpMainPart() {
+      lyricIdx = 0;
+      if (!isPlaying) {
+        toggleMusic();
+        return;
+      }
+      startLyricTicker();
+      if (!ytFailed && ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+        ytPlayer.seekTo(MAIN_PART_START_SEC, true);
+        ytPlayer.playVideo();
+      } else {
+        stopIshqWalaMelody();
+        startIshqWalaMelody();
+      }
+    }
+
+    function toggleVideoDrawer() {
+      ytDrawer.classList.toggle('hidden-video');
+    }
+  </script>
+</body>
+</html>
